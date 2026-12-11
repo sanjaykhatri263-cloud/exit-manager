@@ -1,0 +1,39 @@
+# exit-manager settings. Every value is validated when the config loads.
+
+[market]
+symbol = "SOLUSDT"       # confirm the exact product symbol on Delta before live use
+resolution = "3m"        # candle resolution that drives the signals
+contract_value = 1.0     # base-asset units per contract; confirm on the product page
+
+[risk]
+leverage = 10                    # VARIABLE. Change freely (1-100). Sets liquidation distance, not loss size.
+risk_pct_of_equity = 0.5         # percent of equity lost if the stop is hit
+maintenance_margin_rate = 0.005  # estimate; replace with Delta's figure for the product
+liquidation_buffer = 0.30        # stop must sit inside liquidation by at least this share of the distance
+
+[indicators]
+# Fixed parameters used across all of the user's work.
+di_length = 13
+adx_smoothing = 8
+adx_threshold = 25
+ema_fast = 18
+ema_slow = 40
+macd_fast = 12
+macd_slow = 26
+macd_signal = 9
+atr_length = 14
+
+[exit]
+ladder = [[1.0, 0.50], [2.0, 0.25]]  # [R multiple, fraction of the initial size]; the rest runs on the trail
+breakeven_at_r = 1.0                 # peak favourable move that locks the stop near entry
+breakeven_buffer_r = 0.05            # covers fees and spread
+trail_start_r = 1.0                  # ATR trail begins at this peak
+trail_atr_mult = 3.0                 # trail distance = this many ATRs back from the peak
+giveback_after_r = 2.0               # give-back lock arms once the peak reaches this
+giveback_fraction = 0.40             # exit if price returns this share of the peak excursion
+time_stop_bars = 40                  # bars allowed before a stalled trade is closed
+time_stop_min_r = 0.5                # a trade below this R after time_stop_bars is closed
+invalidation_min_hits = 2            # of 4 conditions: ADX below threshold, EMA, DI, MACD histogram
+
+[delta]
+base_url = "https://api.india.delta.exchange"
